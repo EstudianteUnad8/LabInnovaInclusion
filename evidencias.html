@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidencias Pedagógicas | LABINNOVA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#e0f7ff,#f9ecff,#fff7dc);
+overflow-x:hidden;
+padding-top:120px;
+}
+
+section{
+padding:100px 8%;
+}
+
+.header{
+text-align:center;
+margin-bottom:70px;
+}
+
+.header h1{
+font-size:70px;
+font-family:'Baloo 2',cursive;
+color:#6a1b9a;
+margin-bottom:20px;
+}
+
+.header p{
+max-width:900px;
+margin:auto;
+font-size:20px;
+line-height:1.8;
+color:#555;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+position:relative;
+border-radius:35px;
+overflow:hidden;
+height:340px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+transition:.5s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+}
+
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.6s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+left:0;
+top:0;
+background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.1));
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:30px;
+color:white;
+}
+
+.overlay h2{
+font-size:30px;
+margin-bottom:10px;
+font-family:'Baloo 2',cursive;
+}
+
+.overlay p{
+line-height:1.7;
+margin-bottom:20px;
+font-size:15px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 24px;
+background:white;
+color:#7b2cbf;
+text-decoration:none;
+border-radius:40px;
+font-weight:700;
+transition:.3s;
+width:max-content;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+.stats{
+margin-top:120px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.stat-box{
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(14px);
+padding:45px 30px;
+text-align:center;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+transition:.4s;
+}
+
+.stat-box:hover{
+transform:translateY(-10px);
+}
+
+.stat-box i{
+font-size:50px;
+color:#7b2cbf;
+margin-bottom:20px;
+}
+
+.stat-box h3{
+font-size:50px;
+color:#ff4d6d;
+margin-bottom:10px;
+font-family:'Baloo 2',cursive;
+}
+
+.stat-box p{
+color:#555;
+font-size:18px;
+}
+
+.drive-section{
+margin-top:120px;
+background:linear-gradient(135deg,#7b2cbf,#c77dff);
+padding:80px;
+border-radius:45px;
+text-align:center;
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.drive-section::before{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:rgba(255,255,255,0.15);
+border-radius:50%;
+right:-100px;
+top:-100px;
+}
+
+.drive-section h2{
+font-size:60px;
+margin-bottom:20px;
+font-family:'Baloo 2',cursive;
+position:relative;
+z-index:2;
+}
+
+.drive-section p{
+font-size:20px;
+line-height:1.8;
+max-width:850px;
+margin:auto;
+margin-bottom:35px;
+position:relative;
+z-index:2;
+}
+
+.drive-btn{
+display:inline-block;
+padding:18px 35px;
+background:white;
+color:#7b2cbf;
+text-decoration:none;
+font-weight:700;
+border-radius:50px;
+transition:.3s;
+position:relative;
+z-index:2;
+}
+
+.drive-btn:hover{
+transform:translateY(-5px);
+}
+
+footer{
+padding:70px 8%;
+text-align:center;
+color:#555;
+}
+
+footer h3{
+font-size:40px;
+color:#7b2cbf;
+font-family:'Baloo 2',cursive;
+margin-bottom:15px;
+}
+
+@media(max-width:768px){
+
+.header h1{
+font-size:45px;
+}
+
+.drive-section{
+padding:50px 25px;
+}
+
+.drive-section h2{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR UNIVERSAL -->
+<style>
+
+.navbar-global{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+z-index:9999;
+
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(14px);
+
+padding:14px 24px;
+border-radius:60px;
+
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+justify-content:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+border:1px solid rgba(255,255,255,0.3);
+
+width:90%;
+max-width:1200px;
+}
+
+.navbar-global a{
+text-decoration:none;
+padding:12px 18px;
+border-radius:30px;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+font-size:14px;
+
+background:rgba(255,255,255,0.6);
+color:#6a1b9a;
+
+transition:.3s;
+}
+
+.navbar-global a:hover{
+background:#7b2cbf;
+color:white;
+transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+.navbar-global{
+padding:12px;
+gap:8px;
+top:10px;
+}
+
+.navbar-global a{
+font-size:12px;
+padding:10px 14px;
+}
+
+}
+
+</style>
+
+<nav class="navbar-global">
+
+<a href="index.html">🏠 Inicio</a>
+
+<a href="actividades.html">
+🌟 Actividades
+</a>
+
+<a href="evidencias.html">
+📸 Evidencias
+</a>
+
+<a href="juegos.html">
+🎮 Juegos
+</a>
+
+<a href="videos.html">
+🎥 Videos
+</a>
+
+<a href="reflexion.html">
+📚 Reflexión
+</a>
+
+</nav>
+
+<section>
+
+<div class="header">
+
+<h1>
+📸 Evidencias Pedagógicas
+</h1>
+
+<p>
+Las siguientes evidencias muestran el desarrollo de las actividades pedagógicas inclusivas realizadas durante la práctica educativa. Cada experiencia permitió fortalecer la empatía, la convivencia, el respeto y la participación activa de los estudiantes.
+</p>
+
+</div>
+
+<div class="gallery">
+
+<!-- CARD -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop" alt="Empatía">
+
+<div class="overlay">
+<h2>👟 Ponte en mis zapatos</h2>
+<p>
+Actividades enfocadas en la empatía y el reconocimiento de las diferencias dentro del aula.
+</p>
+
+<a href="https://drive.google.com/drive/folders/1sN5C1Tt6p6fzd0-Owtt67xJ4HjLJYLZs?usp=drive_link" target="_blank" class="btn">
+Ver evidencias
+</a>
+
+</div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1200&auto=format&fit=crop" alt="Paz">
+
+<div class="overlay">
+<h2>☮️ Escuela territorio de paz</h2>
+<p>
+Espacios de convivencia y resolución pacífica de conflictos mediante dinámicas colaborativas.
+</p>
+
+<a href="https://drive.google.com/drive/folders/1fxtXYF-CcaOGTZLL2x5SuCW0H3NqVPAu?usp=drive_link" target="_blank" class="btn">
+Ver evidencias
+</a>
+
+</div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=1200&auto=format&fit=crop" alt="Inclusión">
+
+<div class="overlay">
+<h2>🧵 Tejiendo inclusión</h2>
+<p>
+Experiencias grupales para fortalecer la inclusión, el trabajo en equipo y la diversidad.
+</p>
+
+<a href="https://drive.google.com/drive/folders/1lp8b8wQoukCrHCQ9G57Q2jyEtYyl25zq?usp=drive_link" target="_blank" class="btn">
+Ver evidencias
+</a>
+
+</div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop" alt="Diálogo">
+
+<div class="overlay">
+<h2>🗣️ Escuela que dialoga</h2>
+<p>
+Actividades centradas en la escucha activa, el diálogo y la comunicación respetuosa.
+</p>
+
+<a href="https://drive.google.com/drive/folders/1r36pvcTVoLAc2o2uqNnp8GuNz60p7J6z?usp=drive_link" target="_blank" class="btn">
+Ver evidencias
+</a>
+
+</div>
+</div>
+
+<!-- CARD -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Participación">
+
+<div class="overlay">
+<h2>🌈 Participación inclusiva</h2>
+<p>
+Evidencias de participación activa, creatividad y construcción colectiva dentro del aula.
+</p>
+
+<a href="https://drive.google.com/drive/folders/1RrhQDtiK5O_g02N3-c0SytaUVzblABTX?usp=drive_link" target="_blank" class="btn">
+Ver evidencias
+</a>
+
+</div>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+<i class="fa-solid fa-children"></i>
+<h3>100%</h3>
+<p>
+Participación activa
+</p>
+</div>
+
+<div class="stat-box">
+<i class="fa-solid fa-heart"></i>
+<h3>+5</h3>
+<p>
+Actividades inclusivas
+</p>
+</div>
+
+<div class="stat-box">
+<i class="fa-solid fa-handshake"></i>
+<h3>+30</h3>
+<p>
+Experiencias colaborativas
+</p>
+</div>
+
+<div class="stat-box">
+<i class="fa-solid fa-school"></i>
+<h3>1</h3>
+<p>
+Institución educativa
+</p>
+</div>
+
+</div>
+
+<div class="drive-section">
+
+<h2>
+☁️ Repositorio de evidencias
+</h2>
+
+<p>
+Accede a las fotografías, videos, actividades y experiencias pedagógicas desarrolladas durante el proceso de práctica educativa inclusiva.
+</p>
+
+<a href="https://drive.google.com/drive/folders/1sN5C1Tt6p6fzd0-Owtt67xJ4HjLJYLZs?usp=drive_link" target="_blank" class="drive-btn">
+📂 Abrir Google Drive
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>
+🌈 Tejiendo Inclusión
+</h3>
+
+<p>
+LABINNOVA • Proyecto pedagógico inclusivo • UNAD 2026
+</p>
+
+</footer>
+
+<script>
+
+const cards = document.querySelectorAll('.card');
+
+cards.forEach(card => {
+
+card.addEventListener('mousemove', e => {
+
+const rect = card.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+card.style.transform = `rotateX(${-(y-150)/25}deg) rotateY(${(x-150)/25}deg) scale(1.03)`;
+
+});
+
+card.addEventListener('mouseleave', () => {
+card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+});
+
+});
+
+</script>
+
+</body>
+</html>

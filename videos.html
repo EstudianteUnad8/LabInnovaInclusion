@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Videos Pedagógicos | LABINNOVA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#dff7ff,#f8e8ff,#fff8d8);
+overflow-x:hidden;
+padding-top:120px;
+}
+
+section{
+padding:100px 8%;
+}
+
+.header{
+text-align:center;
+margin-bottom:70px;
+}
+
+.header h1{
+font-size:72px;
+font-family:'Baloo 2',cursive;
+color:#6a1b9a;
+margin-bottom:20px;
+}
+
+.header p{
+max-width:900px;
+margin:auto;
+font-size:20px;
+line-height:1.9;
+color:#555;
+}
+
+.featured-video{
+background:rgba(255,255,255,0.55);
+backdrop-filter:blur(15px);
+border-radius:40px;
+padding:50px;
+margin-bottom:90px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.featured-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.featured-text h2{
+font-size:60px;
+font-family:'Baloo 2',cursive;
+color:#ff4d6d;
+margin-bottom:20px;
+}
+
+.featured-text p{
+font-size:18px;
+line-height:1.9;
+color:#555;
+margin-bottom:25px;
+}
+
+.badges{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.badges span{
+background:#efe1ff;
+color:#6a1b9a;
+padding:12px 18px;
+border-radius:30px;
+font-weight:600;
+font-size:14px;
+}
+
+.video-frame{
+position:relative;
+padding-bottom:56.25%;
+height:0;
+overflow:hidden;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.video-frame iframe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:none;
+}
+
+.videos-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.video-card{
+background:rgba(255,255,255,0.55);
+backdrop-filter:blur(14px);
+border-radius:35px;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+transition:.4s;
+}
+
+.video-card:hover{
+transform:translateY(-10px) scale(1.02);
+}
+
+.video-thumb{
+position:relative;
+padding-bottom:56.25%;
+height:0;
+overflow:hidden;
+}
+
+.video-thumb iframe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:none;
+}
+
+.video-info{
+padding:30px;
+}
+
+.video-info h3{
+font-size:34px;
+font-family:'Baloo 2',cursive;
+color:#6a1b9a;
+margin-bottom:15px;
+}
+
+.video-info p{
+line-height:1.8;
+color:#555;
+margin-bottom:20px;
+}
+
+.tags{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.tags span{
+background:#f3e5ff;
+color:#6a1b9a;
+padding:10px 16px;
+border-radius:25px;
+font-size:13px;
+font-weight:600;
+}
+
+.banner{
+margin-top:120px;
+background:linear-gradient(135deg,#7b2cbf,#c77dff);
+padding:80px;
+text-align:center;
+color:white;
+border-radius:45px;
+position:relative;
+overflow:hidden;
+}
+
+.banner::before{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:rgba(255,255,255,0.15);
+border-radius:50%;
+right:-120px;
+top:-120px;
+}
+
+.banner h2{
+font-size:60px;
+font-family:'Baloo 2',cursive;
+margin-bottom:20px;
+position:relative;
+z-index:2;
+}
+
+.banner p{
+font-size:20px;
+line-height:1.9;
+max-width:850px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+footer{
+padding:70px 8%;
+text-align:center;
+color:#555;
+}
+
+footer h3{
+font-size:42px;
+font-family:'Baloo 2',cursive;
+color:#7b2cbf;
+margin-bottom:15px;
+}
+
+@media(max-width:900px){
+
+.featured-content{
+grid-template-columns:1fr;
+}
+
+.header h1{
+font-size:48px;
+}
+
+.featured-text h2{
+font-size:45px;
+}
+
+.banner{
+padding:50px 25px;
+}
+
+.banner h2{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR UNIVERSAL -->
+<style>
+
+.navbar-global{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+z-index:9999;
+
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(14px);
+
+padding:14px 24px;
+border-radius:60px;
+
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+justify-content:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+border:1px solid rgba(255,255,255,0.3);
+
+width:90%;
+max-width:1200px;
+}
+
+.navbar-global a{
+text-decoration:none;
+padding:12px 18px;
+border-radius:30px;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+font-size:14px;
+
+background:rgba(255,255,255,0.6);
+color:#6a1b9a;
+
+transition:.3s;
+}
+
+.navbar-global a:hover{
+background:#7b2cbf;
+color:white;
+transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+.navbar-global{
+padding:12px;
+gap:8px;
+top:10px;
+}
+
+.navbar-global a{
+font-size:12px;
+padding:10px 14px;
+}
+
+}
+
+</style>
+
+<nav class="navbar-global">
+
+<a href="index.html">🏠 Inicio</a>
+
+<a href="actividades.html">
+🌟 Actividades
+</a>
+
+<a href="evidencias.html">
+📸 Evidencias
+</a>
+
+<a href="juegos.html">
+🎮 Juegos
+</a>
+
+<a href="videos.html">
+🎥 Videos
+</a>
+
+<a href="reflexion.html">
+📚 Reflexión
+</a>
+
+</nav>
+
+<section>
+
+<div class="header">
+
+<h1>
+🎥 Videos Pedagógicos
+</h1>
+
+<p>
+Los recursos audiovisuales fortalecieron el aprendizaje significativo, la empatía, la inclusión y la convivencia escolar mediante experiencias visuales y emocionales adaptadas a los niños.
+</p>
+
+</div>
+
+<!-- VIDEO DESTACADO -->
+<div class="featured-video">
+
+<div class="featured-content">
+
+<div class="featured-text">
+
+<h2>
+🌈 Monstruo Rosa
+</h2>
+
+<p>
+Monstruo Rosa es un cuento sobre el valor de la diferencia y la diversidad. Este recurso permitió trabajar la inclusión, la empatía y el respeto desde la educación emocional y la reflexión grupal.
+</p>
+
+<div class="badges">
+<span>Diversidad</span>
+<span>Inclusión</span>
+<span>Empatía</span>
+<span>Educación emocional</span>
+</div>
+
+</div>
+
+<div class="video-frame">
+<iframe src="https://www.youtube.com/embed/BGlR5ebtu9I" allowfullscreen></iframe>
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEOS -->
+<div class="videos-grid">
+
+<!-- VIDEO -->
+<div class="video-card">
+
+<div class="video-thumb">
+<iframe src="https://www.youtube.com/embed/c9CbFMwhcZ0" allowfullscreen></iframe>
+</div>
+
+<div class="video-info">
+
+<h3>
+👟 Ponte en mis zapatos
+</h3>
+
+<p>
+Canción pedagógica enfocada en la empatía y el reconocimiento de las emociones y necesidades de los demás.
+</p>
+
+<div class="tags">
+<span>Empatía</span>
+<span>Respeto</span>
+<span>Valores</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO -->
+<div class="video-card">
+
+<div class="video-thumb">
+<iframe src="https://www.youtube.com/embed/N9zd4Do3fEw" allowfullscreen></iframe>
+</div>
+
+<div class="video-info">
+
+<h3>
+☮️ Escuela territorio de paz
+</h3>
+
+<p>
+Recurso audiovisual para promover la convivencia, la tolerancia y la resolución pacífica de conflictos.
+</p>
+
+<div class="tags">
+<span>Paz</span>
+<span>Convivencia</span>
+<span>Diálogo</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO -->
+<div class="video-card">
+
+<div class="video-thumb">
+<iframe src="https://www.youtube.com/embed/DZezTLrr_Bo" allowfullscreen></iframe>
+</div>
+
+<div class="video-info">
+
+<h3>
+🧵 Tejiendo inclusión
+</h3>
+
+<p>
+Video educativo sobre inclusión social y diversidad para fortalecer el reconocimiento de las diferencias.
+</p>
+
+<div class="tags">
+<span>Inclusión</span>
+<span>Diversidad</span>
+<span>Trabajo colaborativo</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO -->
+<div class="video-card">
+
+<div class="video-thumb">
+<iframe src="https://www.youtube.com/embed/zQ9HssC9j8g" allowfullscreen></iframe>
+</div>
+
+<div class="video-info">
+
+<h3>
+🗣️ Escuela que dialoga
+</h3>
+
+<p>
+Recurso orientado al fortalecimiento de la escucha activa, la comunicación y el respeto entre compañeros.
+</p>
+
+<div class="tags">
+<span>Escucha</span>
+<span>Comunicación</span>
+<span>Respeto</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- VIDEO -->
+<div class="video-card">
+
+<div class="video-thumb">
+<iframe src="https://www.youtube.com/embed/-2-F0KK1C_k" allowfullscreen></iframe>
+</div>
+
+<div class="video-info">
+
+<h3>
+🏫 Aula inclusiva
+</h3>
+
+<p>
+Video de UNESCO sobre inclusión educativa y la importancia de garantizar una educación equitativa para todos.
+</p>
+
+<div class="tags">
+<span>UNESCO</span>
+<span>ODS 4</span>
+<span>Educación inclusiva</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="banner">
+
+<h2>
+✨ Aprender con emociones transforma la educación
+</h2>
+
+<p>
+Los recursos audiovisuales permitieron fortalecer la participación activa, la reflexión y el aprendizaje significativo mediante experiencias dinámicas e inclusivas.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>
+🌈 Tejiendo Inclusión
+</h3>
+
+<p>
+LABINNOVA • Recursos audiovisuales pedagógicos • UNAD 2026
+</p>
+
+</footer>
+
+<script>
+
+const cards = document.querySelectorAll('.video-card');
+
+cards.forEach(card => {
+
+card.addEventListener('mousemove', e => {
+
+const rect = card.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+card.style.transform = `rotateX(${-(y-150)/30}deg) rotateY(${(x-150)/30}deg) scale(1.02)`;
+
+});
+
+card.addEventListener('mouseleave', () => {
+card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+});
+
+});
+
+</script>
+
+</body>
+</html>

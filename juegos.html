@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juegos Inclusivos | LABINNOVA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#dff7ff,#f8e8ff,#fff7d6);
+overflow-x:hidden;
+padding-top:120px;
+}
+
+section{
+padding:100px 8%;
+}
+
+.title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.title h1{
+font-size:70px;
+font-family:'Baloo 2',cursive;
+color:#6a1b9a;
+margin-bottom:20px;
+}
+
+.title p{
+max-width:900px;
+margin:auto;
+font-size:20px;
+line-height:1.9;
+color:#555;
+}
+
+.games-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.game-card{
+background:rgba(255,255,255,0.55);
+backdrop-filter:blur(15px);
+border-radius:35px;
+padding:40px 30px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+transition:.4s;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.game-card:hover{
+transform:translateY(-10px) scale(1.02);
+}
+
+.game-icon{
+font-size:65px;
+margin-bottom:20px;
+}
+
+.game-card h2{
+font-size:35px;
+font-family:'Baloo 2',cursive;
+color:#6a1b9a;
+margin-bottom:18px;
+}
+
+.game-card p{
+line-height:1.8;
+color:#555;
+margin-bottom:25px;
+}
+
+.btn{
+padding:15px 28px;
+border:none;
+border-radius:50px;
+background:#7b2cbf;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+background:#5a189a;
+}
+
+.result{
+margin-top:20px;
+font-weight:600;
+font-size:18px;
+color:#ff4d6d;
+min-height:40px;
+}
+
+.quiz-options{
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:25px;
+}
+
+.quiz-options button{
+padding:14px;
+border:none;
+border-radius:20px;
+background:#efe1ff;
+color:#6a1b9a;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.quiz-options button:hover{
+background:#c77dff;
+color:white;
+}
+
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(4,70px);
+gap:12px;
+justify-content:center;
+margin-top:25px;
+}
+
+.memory-card{
+width:70px;
+height:70px;
+background:#7b2cbf;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+color:transparent;
+cursor:pointer;
+transition:.3s;
+}
+
+.memory-card.revealed{
+background:white;
+color:#6a1b9a;
+transform:rotateY(180deg);
+}
+
+.drag-area{
+margin-top:25px;
+padding:25px;
+background:#f7ecff;
+border-radius:25px;
+}
+
+.drag-items{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+margin-top:20px;
+}
+
+.drag-item{
+padding:12px 20px;
+background:#7b2cbf;
+color:white;
+border-radius:30px;
+cursor:grab;
+font-weight:600;
+}
+
+.drop-zone{
+margin-top:25px;
+padding:30px;
+border:3px dashed #7b2cbf;
+border-radius:25px;
+font-weight:700;
+color:#6a1b9a;
+}
+
+.banner{
+margin-top:120px;
+background:linear-gradient(135deg,#7b2cbf,#c77dff);
+padding:80px;
+text-align:center;
+border-radius:45px;
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.banner::before{
+content:'';
+position:absolute;
+width:350px;
+height:350px;
+background:rgba(255,255,255,0.15);
+border-radius:50%;
+right:-100px;
+top:-100px;
+}
+
+.banner h2{
+font-size:60px;
+font-family:'Baloo 2',cursive;
+margin-bottom:20px;
+position:relative;
+z-index:2;
+}
+
+.banner p{
+font-size:20px;
+line-height:1.9;
+max-width:850px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+footer{
+padding:70px 8%;
+text-align:center;
+color:#555;
+}
+
+footer h3{
+font-size:40px;
+font-family:'Baloo 2',cursive;
+color:#7b2cbf;
+margin-bottom:15px;
+}
+
+@media(max-width:768px){
+
+.title h1{
+font-size:45px;
+}
+
+.banner{
+padding:50px 25px;
+}
+
+.banner h2{
+font-size:40px;
+}
+
+.memory-grid{
+grid-template-columns:repeat(4,60px);
+}
+
+.memory-card{
+width:60px;
+height:60px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+
+<!-- NAVBAR UNIVERSAL -->
+<style>
+
+.navbar-global{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+z-index:9999;
+
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(14px);
+
+padding:14px 24px;
+border-radius:60px;
+
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+justify-content:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+border:1px solid rgba(255,255,255,0.3);
+
+width:90%;
+max-width:1200px;
+}
+
+.navbar-global a{
+text-decoration:none;
+padding:12px 18px;
+border-radius:30px;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+font-size:14px;
+
+background:rgba(255,255,255,0.6);
+color:#6a1b9a;
+
+transition:.3s;
+}
+
+.navbar-global a:hover{
+background:#7b2cbf;
+color:white;
+transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+.navbar-global{
+padding:12px;
+gap:8px;
+top:10px;
+}
+
+.navbar-global a{
+font-size:12px;
+padding:10px 14px;
+}
+
+}
+
+</style>
+
+<nav class="navbar-global">
+
+<a href="index.html">🏠 Inicio</a>
+
+<a href="actividades.html">
+🌟 Actividades
+</a>
+
+<a href="evidencias.html">
+📸 Evidencias
+</a>
+
+<a href="juegos.html">
+🎮 Juegos
+</a>
+
+<a href="videos.html">
+🎥 Videos
+</a>
+
+<a href="reflexion.html">
+📚 Reflexión
+</a>
+
+</nav>
+<section>
+
+<div class="title">
+
+<h1>
+🎮 Juegos Inclusivos
+</h1>
+
+<p>
+Aprender también puede ser divertido. Estos juegos fueron diseñados para fortalecer la empatía, el respeto, la convivencia y la inclusión mediante experiencias lúdicas e interactivas.
+</p>
+
+</div>
+
+<div class="games-grid">
+
+<!-- QUIZ -->
+<div class="game-card">
+
+<div class="game-icon">💖</div>
+
+<h2>Quiz de Empatía</h2>
+
+<p>
+¿Qué harías si un compañero se siente triste porque nadie quiere jugar con él?
+</p>
+
+<div class="quiz-options">
+<button onclick="showResult('¡Excelente! Incluir y escuchar es una acción de empatía ❤️')">
+Invitarlo a jugar
+</button>
+
+<button onclick="showResult('Podemos mejorar. Todos merecen ser escuchados 🌈')">
+Ignorarlo
+</button>
+
+<button onclick="showResult('Ayudar y dialogar fortalece la convivencia ✨')">
+Hablar con él y ayudarlo
+</button>
+</div>
+
+<div class="result" id="quizResult"></div>
+
+</div>
+
+<!-- MEMORIA -->
+<div class="game-card">
+
+<div class="game-icon">🧠</div>
+
+<h2>Memorama Inclusivo</h2>
+
+<p>
+Haz clic en las tarjetas y encuentra las emociones escondidas.
+</p>
+
+<div class="memory-grid">
+<div class="memory-card">😊</div>
+<div class="memory-card">🌈</div>
+<div class="memory-card">😊</div>
+<div class="memory-card">🤝</div>
+<div class="memory-card">💖</div>
+<div class="memory-card">🌈</div>
+<div class="memory-card">🤝</div>
+<div class="memory-card">💖</div>
+</div>
+
+</div>
+
+<!-- ARRASTRAR -->
+<div class="game-card">
+
+<div class="game-icon">🧩</div>
+
+<h2>Juego de Inclusión</h2>
+
+<p>
+Arrastra las acciones positivas hacia el espacio de inclusión.
+</p>
+
+<div class="drag-area">
+
+<div class="drag-items">
+<div class="drag-item" draggable="true">Escuchar</div>
+<div class="drag-item" draggable="true">Ayudar</div>
+<div class="drag-item" draggable="true">Respetar</div>
+</div>
+
+<div class="drop-zone">
+🌈 Zona de Inclusión
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="banner">
+
+<h2>
+✨ Aprender jugando fortalece la inclusión
+</h2>
+
+<p>
+Los juegos interactivos permiten desarrollar habilidades sociales, emocionales y comunicativas mientras los estudiantes participan activamente en experiencias significativas.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>
+🌈 Tejiendo Inclusión
+</h3>
+
+<p>
+LABINNOVA • Juegos pedagógicos inclusivos • UNAD 2026
+</p>
+
+</footer>
+
+<script>
+
+/* QUIZ */
+
+function showResult(text){
+
+const result = document.getElementById('quizResult');
+result.innerHTML = text;
+
+}
+
+/* MEMORIA */
+
+const memoryCards = document.querySelectorAll('.memory-card');
+
+memoryCards.forEach(card => {
+
+card.addEventListener('click', () => {
+
+card.classList.toggle('revealed');
+
+});
+
+});
+
+/* DRAG */
+
+const items = document.querySelectorAll('.drag-item');
+const dropZone = document.querySelector('.drop-zone');
+
+items.forEach(item => {
+
+item.addEventListener('dragstart', () => {
+item.classList.add('dragging');
+});
+
+item.addEventListener('dragend', () => {
+item.classList.remove('dragging');
+});
+
+});
+
+dropZone.addEventListener('dragover', e => {
+e.preventDefault();
+});
+
+dropZone.addEventListener('drop', () => {
+
+const dragging = document.querySelector('.dragging');
+
+if(dragging){
+
+dropZone.appendChild(dragging);
+dropZone.innerHTML += '<br>✨ ¡Excelente acción inclusiva!';
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
